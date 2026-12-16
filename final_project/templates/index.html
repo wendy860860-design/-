@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- 讓網站適應手機及不同螢幕大小 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>今晚看什麼？ | 影集推薦</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- 自己的 CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+<body>
+
+    <!-- Navigation Bar 導覽列 -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+
+            <a class="navbar-brand" href="/">
+                <span class="brand-icon">▶</span>
+                今晚看什麼？
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarMenu">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse"
+                 id="navbarMenu">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">
+                            首頁
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/quiz">
+                            開始推薦
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/library">
+                            影集資料庫
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section 主視覺區 -->
+    <section class="hero-section">
+
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-content">
+
+            <p class="hero-subtitle">
+                YOUR NEXT FAVORITE SERIES STARTS HERE
+            </p>
+
+            <h1>
+                今晚，<br>
+                <span>想看什麼？</span>
+            </h1>
+
+            <p class="hero-description">
+                不知道要看什麼影集嗎？<br>
+                告訴我們你現在的心情，讓我們幫你找到下一部好劇。
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="/quiz" class="btn btn-primary-custom">
+                    開始尋找影集
+                    <span>→</span>
+                </a>
+
+                <button id="randomBtn"
+                        class="btn btn-outline-custom">
+                    <span>🎲</span>
+                    隨機推薦
+                </button>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer 頁尾 -->
+    <footer class="footer">
+
+        <div class="container">
+            <p>今晚看什麼？</p>
+            <small>Find the series that matches your mood.</small>
+            <small>© 2026 TV Series Recommendation</small>
+        </div>
+
+    </footer>
+
+
+        <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- 自己的 JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

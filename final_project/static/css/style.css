@@ -1,0 +1,564 @@
+
+/* =========================
+   1. Global Settings
+========================= */
+
+body {
+    background-color: #101014;
+    color: #ffffff;
+    font-family: Arial, "Noto Sans TC", sans-serif;
+    margin: 0;
+}
+
+
+/* =========================
+   2. Navigation Bar
+========================= */
+
+.navbar {
+    background-color: #101014;
+    padding: 18px 0;
+}
+
+.navbar-brand {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.brand-icon {
+    color: #a78bfa;
+    margin-right: 8px;
+}
+
+.nav-link {
+    color: #cccccc !important;
+    margin-left: 20px;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #a78bfa !important;
+}
+
+
+/* =========================
+   3. Hero Section
+========================= */
+
+.hero-section {
+    position: relative;
+
+    min-height: 580px;
+
+    display: flex;
+    align-items: center;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(16, 16, 20, 0.98),
+            rgba(16, 16, 20, 0.65),
+            rgba(16, 16, 20, 0.2)
+        ),
+        url("https://placehold.co/1600x900/24243a/ffffff?text=CINEMATIC+BACKGROUND");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding-top: 70px;
+    padding-bottom: 70px;
+}
+
+.hero-subtitle {
+    color: #a78bfa;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.hero-content h1 {
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: bold;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.hero-content h1 span {
+    color: #a78bfa;
+}
+
+.hero-description {
+    color: #cccccc;
+    line-height: 2;
+    font-size: 16px;
+}
+
+
+/* =========================
+   4. Buttons
+========================= */
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn-primary-custom {
+    background-color: #8b5cf6;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 8px;
+    border: 1px solid #8b5cf6;
+    transition: 0.3s;
+}
+
+.btn-primary-custom:hover {
+    background-color: #7c3aed;
+    color: white;
+    transform: translateY(-3px);
+}
+
+.btn-outline-custom {
+    color: white;
+    border: 1px solid #777777;
+    padding: 13px 25px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn-outline-custom:hover {
+    background-color: white;
+    color: #101014;
+}
+
+
+/* =========================
+   5. Featured Series
+========================= */
+
+.featured-section {
+    padding: 80px 0;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 35px;
+}
+
+.section-subtitle {
+    color: #a78bfa;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.view-all {
+    color: #a78bfa;
+    text-decoration: none;
+}
+
+.view-all:hover {
+    color: white;
+}
+
+
+/* =========================
+   6. Series Cards
+========================= */
+
+.series-card {
+    background-color: #1c1c24;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+    height: 100%;
+}
+
+.series-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.2);
+}
+
+.series-card img {
+    width: 100%;
+    aspect-ratio: 5 / 7;
+    object-fit: cover;
+}
+
+.series-info {
+    padding: 15px;
+}
+
+.series-info h5 {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.series-info p {
+    color: #aaaaaa;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+
+/* =========================
+   7. Footer
+========================= */
+
+.footer {
+    background-color: #17171d;
+    padding: 35px 0;
+    text-align: center;
+    color: #aaaaaa;
+}
+
+.footer p {
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.footer small {
+    display: block;
+    margin-top: 8px;
+}
+
+
+/* =========================
+   8. Responsive Design
+========================= */
+
+@media (max-width: 576px) {
+
+    .hero-section {
+        min-height: 500px;
+    }
+
+    .hero-content h1 {
+        font-size: 42px;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .view-all {
+        font-size: 12px;
+    }
+
+}
+
+
+/* =========================
+   Quiz Page
+========================= */
+
+.quiz-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 65px;
+    padding: 15px;
+    background: #1c1c24;
+    border: 1px solid #393945;
+    border-radius: 12px;
+    color: #ffffff;
+    cursor: pointer;
+    transition: 0.2s ease;
+    text-align: center;
+    width: 100%;
+}
+
+.quiz-option:hover {
+    border-color: #a78bfa;
+    background: #292536;
+}
+
+.quiz-option:has(input:checked) {
+    border-color: #a78bfa;
+    background: #302943;
+    color: #c4b5fd;
+}
+
+.quiz-option input {
+    margin-right: 10px;
+    accent-color: #a78bfa;
+}
+
+.quiz-option span {
+    font-size: 16px;
+}
+
+/* Recommendation Cards */
+
+.recommendation-card {
+    background: #1c1c24;
+    border: 1px solid #393945;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.recommendation-card img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.recommendation-score {
+    color: #c4b5fd;
+    font-weight: bold;
+}
+
+.recommendation-reason {
+    color: #b8b8c5;
+    font-size: 14px;
+}
+
+.platform-section {
+    margin-top: 16px;
+}
+
+.platform-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+
+.platform-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.platform-link {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid #777;
+    border-radius: 20px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.platform-link:hover {
+    background-color: #ffffff;
+    color: #222222;
+}
+
+/* =========================
+   Quiz Recommendation Results
+========================= */
+
+.recommendation-results {
+    max-width: 1050px;
+    margin: 70px auto;
+    padding: 0 20px;
+}
+
+/* Results Heading */
+
+.results-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.results-eyebrow {
+    color: #c5a572;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.results-heading h2 {
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.results-heading p:last-child {
+    color: #a9a9a9;
+    font-size: 15px;
+}
+
+/* Recommendation List */
+
+.recommendation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Horizontal Recommendation Card */
+
+.recommendation-card {
+    background: #202020;
+    border: 1px solid #383838;
+    border-radius: 14px;
+    padding: 24px;
+    transition: transform 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.recommendation-card:hover {
+    transform: translateY(-3px);
+    border-color: #c5a572;
+}
+
+/* Poster */
+
+.recommendation-card img {
+    display: block;
+    width: 100%;
+    max-width: 190px;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 9px;
+    margin: 0 auto;
+}
+
+/* Series Title */
+
+.recommendation-card h3 {
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+/* Recommendation Score */
+
+.recommendation-score {
+    display: inline-block;
+    color: #e4c58d;
+    background: rgba(197, 165, 114, 0.12);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+/* Synopsis */
+
+.recommendation-card p {
+    line-height: 1.8;
+}
+
+.recommendation-card p:not(.recommendation-score):not(.recommendation-reason) {
+    color: #cccccc;
+    font-size: 14px;
+}
+
+/* Recommendation Reason */
+
+.recommendation-reason {
+    color: #e4c58d;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+/* Streaming Platforms */
+
+.platform-section {
+    margin-top: 18px;
+}
+
+.platform-title {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.platform-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.platform-link {
+    display: inline-block;
+    padding: 7px 15px;
+    border: 1px solid #777777;
+    border-radius: 20px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.platform-link:hover {
+    background: #e4c58d;
+    border-color: #e4c58d;
+    color: #202020;
+}
+
+/* Loading */
+
+.loading-message {
+    text-align: center;
+    color: #ffffff;
+    padding: 30px;
+}
+
+.loading-message .spinner-border {
+    color: #c5a572;
+    margin-bottom: 15px;
+}
+
+/* Error */
+
+.error-message {
+    color: #ff8585;
+    text-align: center;
+    margin: 20px 0;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 767px) {
+
+    .recommendation-results {
+        margin-top: 40px;
+        padding: 0 15px;
+    }
+
+    .results-heading h2 {
+        font-size: 24px;
+    }
+
+    .recommendation-card {
+        padding: 18px;
+    }
+
+    .recommendation-card img {
+        max-width: 150px;
+        margin-bottom: 10px;
+    }
+
+    .recommendation-card h3 {
+        font-size: 20px;
+        margin-top: 10px;
+    }
+}
