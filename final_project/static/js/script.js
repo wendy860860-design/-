@@ -8,6 +8,9 @@ const randomBtn = document.getElementById("randomBtn");
 if (randomBtn) {
     randomBtn.addEventListener("click", async function () {
         try {
+            randomBtn.disabled = true;
+            randomBtn.textContent = "推薦中...";
+
             const response = await fetch("/api/random");
 
             if (!response.ok) {
@@ -17,14 +20,113 @@ if (randomBtn) {
             const data = await response.json();
             const selectedSeries = data.series;
 
-            alert("今天推薦你觀看：" + selectedSeries.title);
+            showRandomRecommendation(selectedSeries);
 
         } catch (error) {
             console.error(error);
             alert("目前無法取得推薦，請稍後再試。");
+        } finally {
+            randomBtn.disabled = false;
+            randomBtn.textContent = "🎲 隨機推薦";
         }
     });
 }
+
+// =========================
+// Random Recommendation Modal
+// =========================
+
+function showRandomRecommendation(series) {
+
+    // 如果已經有舊視窗，先移除
+    const oldModal = document.getElementById("randomResultModal");
+    if (oldModal) {
+        oldModal.remove();
+    }
+
+    const modalHTML = `
+        <div class="modal fade" id="randomResultModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content random-modal-content">
+
+                    <div class="random-modal-topline">
+                        ✦ TONIGHT'S PICK ✦
+                    </div>
+
+                    <div class="random-modal-icon">🎬</div>
+
+                    <p class="random-eyebrow">今天的命定影集是...</p>
+
+                    <h2 class="random-title">
+                        ${escapeHTML(series.title || "神秘影集")}
+                    </h2>
+
+                    <div class="random-tags">
+                        ${series.genre ? `<span>${escapeHTML(series.genre)}</span>` : ""}
+                        ${series.duration ? `<span>${escapeHTML(series.duration)}</span>` : ""}
+                    </div>
+
+                    <p class="random-synopsis">
+                        ${escapeHTML(series.synopsis || "今天就來看看這部作品吧！")}
+                    </p>
+
+                    <div class="random-modal-footer">
+                        A little story for your tonight ♡
+                    </div>
+
+                    <div class="random-modal-buttons">
+                        <button type="button"
+                            class="btn random-close-btn"
+                            data-bs-dismiss="modal">
+                            關閉
+                        </button>
+
+                        <button type="button"
+                            class="btn random-again-btn"
+                            id="randomAgainBtn">
+                            🎲 再抽一次
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    `;
+
+    document.body.insertAdjacentHTML("beforeend", modalHTML);
+
+    const modalElement = document.getElementById("randomResultModal");
+    const modal = new bootstrap.Modal(modalElement);
+
+    modalElement.querySelector("#randomAgainBtn")
+        .addEventListener("click", function () {
+            modal.hide();
+            randomBtn.click();
+        });
+
+    modalElement.addEventListener("hidden.bs.modal", function () {
+        modalElement.remove();
+    });
+
+    modal.show();
+}
+
+// =========================
+// HTML Escape
+// =========================
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function (char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+    });
+}
+
 
 
 // =========================
