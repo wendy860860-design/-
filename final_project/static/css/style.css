@@ -139,20 +139,19 @@ body {
     color: #101014;
 }
 
-
-/* ===== 隨機推薦彈出視窗 ===== */
+/* ===== 紫色系隨機推薦彈出視窗 ===== */
 
 .random-modal-content {
-    background: #fffaf5;
-    border: none;
+    background: #faf7ff;
+    border: 1px solid #eee4ff;
     border-radius: 28px;
     padding: 35px 30px;
     text-align: center;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    box-shadow: 0 20px 60px rgba(103, 72, 150, 0.18);
 }
 
 .random-modal-topline {
-    color: #bd856c;
+    color: #9b7acb;
     font-size: 12px;
     letter-spacing: 4px;
     font-weight: bold;
@@ -165,13 +164,13 @@ body {
 }
 
 .random-eyebrow {
-    color: #a88b7c;
+    color: #a38abd;
     font-size: 14px;
     letter-spacing: 2px;
 }
 
 .random-title {
-    color: #493a32;
+    color: #49365f;
     font-size: 30px;
     font-weight: bold;
     margin: 12px 0 18px;
@@ -186,22 +185,22 @@ body {
 }
 
 .random-tags span {
-    background: #f1dfd3;
-    color: #986b57;
+    background: #eee5fb;
+    color: #8060ae;
     border-radius: 30px;
     padding: 7px 16px;
     font-size: 13px;
 }
 
 .random-synopsis {
-    color: #796c64;
+    color: #766987;
     line-height: 1.9;
     font-size: 14px;
     margin: 20px 0;
 }
 
 .random-modal-footer {
-    color: #b69b8b;
+    color: #a995c1;
     font-size: 12px;
     margin: 25px 0;
 }
@@ -213,22 +212,34 @@ body {
 }
 
 .random-close-btn {
-    border: 1px solid #d9c5b8;
-    color: #8b7568;
+    border: 1px solid #d9c8ef;
+    color: #806b9c;
+    background: white;
     border-radius: 30px;
     padding: 10px 23px;
 }
 
 .random-again-btn {
-    background: #bd856c;
+    background: #9270c3;
     color: white;
     border-radius: 30px;
     padding: 10px 23px;
+    border: none;
 }
 
 .random-again-btn:hover {
-    background: #9f6b55;
+    background: #7655a8;
     color: white;
+}
+
+@media (max-width: 576px) {
+    .random-modal-content {
+        padding: 30px 20px;
+    }
+
+    .random-title {
+        font-size: 24px;
+    }
 }
 
 @media (max-width: 576px) {
