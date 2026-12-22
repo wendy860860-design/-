@@ -1,4 +1,0 @@
-import pandas as pd
-
-df_1=pd.read_csv("https://raw.githubusercontent.com/j1uii2z/TV/refs/heads/main/All_Personalized_TV_Recommendation.csv")
-
